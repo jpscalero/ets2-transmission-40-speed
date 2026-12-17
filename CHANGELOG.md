@@ -29,4 +29,4 @@
 - **Paquete SCS**: Los paquetes incluyen entradas de directorio ZIP para que el juego muestre la transmisión nueva.
 - **Formato de Transmisión**: Marchas atrás negativas, `differential_ratio: 3.0` y `@include "sound.sui"`.
 - **Manifiesto e Icono**: Categoría `tuning_parts` e icono JPG 276x162 válido para el Gestor de Mods.
-- **Limpieza**: Eliminados archivos antiguos `ag40_transmission.sii` y referencias a "Antigravity".
+- **Limpieza**: Eliminados archivos antiguos `ag40_transmission.sii` y referencias al nombre anterior.
