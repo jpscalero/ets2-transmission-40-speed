@@ -1,9 +1,9 @@
 Apex Drive Systems: High-Performance Transmission Suite (ETS2 1.58+ / ATS 1.62+)
 
-This suite adds the Apex 40-Speed transmission to all native trucks in Euro Truck Simulator 2 (26 trucks) and American Truck Simulator (19 trucks).
+This suite adds 31 progressive Apex transmissions (from 10 to 40 forward gears) to all native trucks in Euro Truck Simulator 2 (26 trucks) and American Truck Simulator (19 trucks).
 
 Key features:
-- 40 forward gears with linear progression (15.00 to 0.50).
+- 31 transmissions per truck: 10, 11, 12 ... up to 40 forward gears, all with linear progression (15.00 to 0.50).
 - 3 reverse gears for heavy maneuvering.
 - Fixed price of 2 credits and unlock level 0.
 - Universal compatibility with ETS2 1.58+ and ATS 1.62+.
@@ -14,10 +14,10 @@ Apex Drive Systems: Elite Engineering for the Simulator.
 
 Apex Drive Systems: Suite de Transmisión de Alto Rendimiento (ETS2 1.58+ / ATS 1.62+)
 
-Esta suite añade la transmisión Apex de 40 marchas a todos los camiones nativos de Euro Truck Simulator 2 (26 camiones) y American Truck Simulator (19 camiones).
+Esta suite añade 31 transmisiones Apex progresivas (de 10 a 40 marchas hacia adelante) a todos los camiones nativos de Euro Truck Simulator 2 (26 camiones) y American Truck Simulator (19 camiones).
 
 Características clave:
-- 40 marchas hacia adelante con progresión lineal (15.00 a 0.50).
+- 31 transmisiones por camión: 10, 11, 12 ... hasta 40 marchas hacia adelante, todas con progresión lineal (15.00 a 0.50).
 - 3 marchas atrás para maniobras de carga pesada.
 - Precio fijo de 2 créditos y desbloqueo en nivel 0.
 - Compatibilidad universal con ETS2 1.58+ y ATS 1.62+.

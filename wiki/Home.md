@@ -5,32 +5,32 @@
 ---
 
 <a name="english"></a>
-## 🇺🇸 Engineering Logic: The 40-Gear Solution
+## 🇺🇸 Engineering Logic: The 10–40 Gear Family
 
-At **Apex Drive Systems**, we approach truck simulation as a high-performance physics problem. Standard transmissions are insufficient when handling engines that exceed 3,000 HP. 
+At **Apex Drive Systems**, we approach truck simulation as a high-performance physics problem. Standard transmissions are insufficient when handling engines that exceed 3,000 HP.
 
-### Why 40 Gears?
-The SCS Prism3D engine calculates traction based on instantaneous torque delivery. Large jumps between gears (common in 12-speed boxes) cause the physics engine to "spike," leading to:
+### Why 10 to 40 Gears?
+Every truck gets 31 progressive transmissions: 10, 11, 12 ... up to 40 forward gears. You can pick the gear count that fits your engine and driving style. The SCS Prism3D engine calculates traction based on instantaneous torque delivery. Large jumps between gears (common in 12-speed boxes) cause the physics engine to "spike," leading to:
 1. **Uncontrollable wheel spin.**
 2. **Game engine instability (crashes).**
 3. **Loss of traction during uphill hauling.**
 
-Our **Apex 40-Speed** logic uses a precise linear ratio progression (15.00 down to 0.50). This ensures that the engine stays in the optimal power band at all times, providing a smooth "electric-like" acceleration curve even with 30,000 HP.
+Each **Apex 10–40 Speed** transmission uses a precise linear ratio progression (15.00 down to 0.50). The 40-speed variant keeps the engine in the optimal power band at all times, providing a smooth "electric-like" acceleration curve even with 30,000 HP.
 
 ---
 
 <a name="espanol"></a>
-## 🇪🇸 Lógica de Ingeniería: La Solución de 40 Marchas
+## 🇪🇸 Lógica de Ingeniería: La Familia de 10 a 40 Marchas
 
 En **Apex Drive Systems**, abordamos la simulación de camiones como un problema de física de alto rendimiento. Las transmisiones estándar son insuficientes cuando se manejan motores que superan los 3,000 CV.
 
-### ¿Por qué 40 marchas?
-El motor Prism3D de SCS calcula la tracción basándose en la entrega de par instantánea. Los grandes saltos entre marchas (comunes en cajas de 12 velocidades) causan que el motor de física tenga "picos", lo que provoca:
+### ¿Por qué de 10 a 40 marchas?
+Cada camión recibe 31 transmisiones progresivas: 10, 11, 12 ... hasta 40 marchas hacia adelante. Puedes elegir la cantidad de marchas que mejor funcione con tu motor y tu forma de conducir. El motor Prism3D de SCS calcula la tracción basándose en la entrega de par instantánea. Los grandes saltos entre marchas (comunes en cajas de 12 velocidades) causan que el motor de física tenga "picos", lo que provoca:
 1. **Patinaje de ruedas incontrolable.**
 2. **Inestabilidad del motor del juego (crashes).**
 3. **Pérdida de tracción durante el transporte en pendientes.**
 
-Nuestra lógica **Apex 40-Speed** utiliza una progresión de ratios lineal precisa (de 15.00 a 0.50). Esto asegura que el motor se mantenga en la banda de potencia óptima en todo momento, proporcionando una curva de aceleración suave, similar a la de un motor eléctrico, incluso con 30,000 CV.
+Cada transmisión **Apex 10–40 Speed** utiliza una progresión de ratios lineal precisa (de 15.00 a 0.50). La variante de 40 marchas mantiene el motor en la banda de potencia óptima en todo momento, proporcionando una curva de aceleración suave, similar a la de un motor eléctrico, incluso con 30,000 CV.
 
 ---
 

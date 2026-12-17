@@ -10,8 +10,9 @@ import shutil
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger("Apex_Systems_Auditor")
 
-# ID de accesorio (Máximo 12 caracteres para evitar errores de motor)
-ACCESSORY_ID = "apex40"
+# Prefijo de accesorio (Máximo 12 caracteres para evitar errores de motor)
+ACCESSORY_PREFIX = "apex"
+SPEED_OPTIONS = list(range(10, 41))
 MOD_ROOT = "mod_files"
 
 # Lista de camiones nativos ETS2 (v1.58)
@@ -74,14 +75,14 @@ TRANSMISSION_TEMPLATE = """SiiNunit
 {{
 accessory_transmission_data : {id}.{truck}.transmission
 {{
-	name: "Apex 40-Speed High-Performance"
-	price: 2
-	unlock: 0
-	icon: "transmission_generic"
+\tname: "Apex {speed}-Speed High-Performance"
+\tprice: 2
+\tunlock: 0
+\ticon: "transmission_generic"
 
-	differential_ratio: 3.0
+\tdifferential_ratio: 3.0
 
-	# Gears: 40 Forward, 3 Reverse
+\t# Gears: {speed} Forward, 3 Reverse
 {ratios}
 
 @include "sound.sui"
@@ -90,12 +91,11 @@ accessory_transmission_data : {id}.{truck}.transmission
 """
 
 
-def generate_ratios():
-    """Genera 40 marchas lineales de 15.00 a 0.50 y 3 marchas atrás."""
+def generate_ratios(steps):
+    """Genera 'steps' marchas lineales de 15.00 a 0.50 y 3 marchas atrás."""
     ratios = []
     start_ratio = 15.0
     end_ratio = 0.5
-    steps = 40
     decrement = (start_ratio - end_ratio) / (steps - 1)
 
     for i in range(steps):
@@ -116,7 +116,7 @@ def run_generator():
         shutil.rmtree(MOD_ROOT)
 
     base_dir = os.path.join(MOD_ROOT, "def", "vehicle", "truck")
-    ratios_content = generate_ratios()
+    ratios_by_speed = {speed: generate_ratios(speed) for speed in SPEED_OPTIONS}
 
     total_processed = 0
     for truck in TRUCKS:
@@ -127,23 +127,26 @@ def run_generator():
         target_dir = os.path.join(base_dir, internal_name, "transmission")
         os.makedirs(target_dir, exist_ok=True)
 
-        file_path = os.path.join(target_dir, "apex_40_speed.sii")
+        for speed in SPEED_OPTIONS:
+            file_path = os.path.join(target_dir, f"apex_{speed}_speed.sii")
 
-        try:
-            content = TRANSMISSION_TEMPLATE.format(
-                id=ACCESSORY_ID,
-                truck=internal_name,
-                ratios=ratios_content
-            )
-            with open(file_path, "w", encoding="utf-8", newline="\n") as f:
-                f.write(content)
-            total_processed += 1
-        except Exception as e:
-            logger.error(f"Error procesando {display_name}: {e}")
+            try:
+                content = TRANSMISSION_TEMPLATE.format(
+                    id=f"{ACCESSORY_PREFIX}{speed}",
+                    truck=internal_name,
+                    speed=speed,
+                    ratios=ratios_by_speed[speed]
+                )
+                with open(file_path, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(content)
+                total_processed += 1
+            except Exception as e:
+                logger.error(f"Error procesando {display_name} ({speed} marchas): {e}")
 
     logger.info(
         f"Generación completada. {total_processed} archivos creados en {base_dir} "
-        f"({len(ETS2_TRUCKS)} ETS2 + {len(ATS_TRUCKS)} ATS)"
+        f"({len(ETS2_TRUCKS)} ETS2 + {len(ATS_TRUCKS)} ATS, "
+        f"{len(SPEED_OPTIONS)} transmisiones por camión: {SPEED_OPTIONS[0]}-{SPEED_OPTIONS[-1]} marchas)"
     )
 
 
