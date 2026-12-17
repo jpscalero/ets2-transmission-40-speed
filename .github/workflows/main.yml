@@ -31,7 +31,7 @@ jobs:
     - name: Upload SCS Mod Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Apex-40-Speed-Mod
+        name: Apex-10-60-Speed-Mod
         path: Apex_Drive_Systems_40_Speed.scs
 
     - name: Create Draft Release
@@ -43,11 +43,12 @@ jobs:
         name: Release v${{ github.run_number }}
         draft: true
         body: |
-          Automatic build of the Apex Drive Systems 40-Speed Transmission Mod.
+          Automatic build of the Apex Drive Systems 10-60 Speed Transmission Mod.
 
           **Changes in this version:**
           - Compiled for ETS2 1.58+ and ATS 1.62+
           - Updated truck compatibility list (26 ETS2 + 19 ATS)
+          - Progressive transmissions from 10 to 60 gears
           - Automated build via GitHub Actions (v4)
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

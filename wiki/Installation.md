@@ -12,7 +12,7 @@ Esta guía cubre todo, desde la instalación básica del mod hasta las builds de
 4.  **Activación**:
     - Inicia ETS2 o ATS.
     - Abre el **Gestor de Mods**.
-    - Busca "Apex Drive Systems: 10-40 Speed Suite".
+    - Busca "Apex Drive Systems: 10-60 Speed Suite".
     - Haz clic en la flecha para activar y asegúrate de que tenga **Prioridad Alta** (arriba en la lista).
 
 ## 🛠️ Método 2: Build para Desarrolladores
@@ -32,7 +32,7 @@ Si deseas modificar la lista de camiones o los ratios de marcha tú mismo, sigue
 ## ❓ Solución de Problemas
 
 - **¿El mod no aparece?** Verifica que estés en ETS2 v1.58+ o ATS v1.62+. Revisa el archivo `game.log.txt` para buscar errores de "Entry point not found".
-- **¿No ves tu transmisión?** Elige la variante Apex de 10 a 40 marchas en el configurador del camión; todas están disponibles desde el nivel 0 por 2 créditos.
+- **¿No ves tu transmisión?** Elige la variante Apex de 10 a 60 marchas en el configurador del camión; todas están disponibles desde el nivel 0 por 2 créditos.
 - **¿Física extraña?** Asegúrate de usar un mod de motor compatible con Apex Drive Systems. Con transmisiones de pocas marchas y motores muy potentes, los cambios pueden ser bruscos.
 
 Para más ayuda, abre un [Reporte de Error](../../issues).

@@ -12,7 +12,7 @@ logger = logging.getLogger("Apex_Systems_Auditor")
 
 # Prefijo de accesorio (Máximo 12 caracteres para evitar errores de motor)
 ACCESSORY_PREFIX = "apex"
-SPEED_OPTIONS = list(range(10, 41))
+SPEED_OPTIONS = list(range(10, 61))
 MOD_ROOT = "mod_files"
 
 # Lista de camiones nativos ETS2 (v1.58)

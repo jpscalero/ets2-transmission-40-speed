@@ -1,8 +1,8 @@
 SiiNunit
 {
 mod_package : .package {
-    package_version: "1.6.0"
-    display_name: "Apex Drive Systems: 10-40 Speed Suite"
+    package_version: "1.7.0"
+    display_name: "Apex Drive Systems: 10-60 Speed Suite"
     author: "Juan Pedro"
     category[]: "tuning_parts"
     icon: "mod_icon.jpg"
