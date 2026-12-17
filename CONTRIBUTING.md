@@ -1,6 +1,6 @@
-# Contribuyendo a Antigravity 40-Speed
+# Contribuyendo a Apex Drive Systems 40-Speed
 
-En primer lugar, ¡gracias por considerar contribuir al proyecto Antigravity! Damos la bienvenida a todos los modders que comparten nuestra pasión por el transporte pesado de alto rendimiento.
+En primer lugar, ¡gracias por considerar contribuir al proyecto Apex Drive Systems! Damos la bienvenida a todos los modders que comparten nuestra pasión por el transporte pesado de alto rendimiento.
 
 ## 📜 Código de Conducta
 Al participar en este proyecto, aceptas mantener un tono profesional y colaborativo. Seguimos las mejores prácticas de SCS Software para la integridad del modding.
@@ -24,4 +24,4 @@ Siempre estamos buscando mejores curvas de ratio de marchas. Si tienes un modelo
 Al contribuir, aceptas que tus contribuciones estarán licenciadas bajo la [Licencia MIT](LICENSE) del proyecto.
 
 ---
-*Mantenedores del Proyecto Antigravity*
+*Mantenedores del Proyecto Apex Drive Systems*

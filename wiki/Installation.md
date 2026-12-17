@@ -1,17 +1,18 @@
 # Guía de Instalación y Despliegue
 
-Esta guía cubre todo, desde la instalación básica del mod hasta las builds de código fuente avanzadas para el proyecto Antigravity.
+Esta guía cubre todo, desde la instalación básica del mod hasta las builds de código fuente avanzadas para el proyecto Apex Drive Systems.
 
 ## 📥 Método 1: Instalación Estándar (Recomendado)
 
 1.  **Descarga**: Ve a la sección de [Releases](../../releases) y descarga el archivo `.scs` más reciente.
 2.  **Localizar Carpeta de Mods**: Abre el explorador de archivos de Windows y ve a:
-    `%USERPROFILE%\Documents\Euro Truck Simulator 2\mod`
+    - ETS2: `%USERPROFILE%\Documents\Euro Truck Simulator 2\mod`
+    - ATS: `%USERPROFILE%\Documents\American Truck Simulator\mod`
 3.  **Despliegue**: Copia el archivo `.scs` en esta carpeta.
 4.  **Activación**:
-    - Inicia ETS2.
+    - Inicia ETS2 o ATS.
     - Abre el **Gestor de Mods**.
-    - Busca "Antigravity 40-Speed Transmission Pack".
+    - Busca "Apex Drive Systems: 40-Speed Suite".
     - Haz clic en la flecha para activar y asegúrate de que tenga **Prioridad Alta** (arriba en la lista).
 
 ## 🛠️ Método 2: Build para Desarrolladores
@@ -25,14 +26,12 @@ Si deseas modificar la lista de camiones o los ratios de marcha tú mismo, sigue
     - Ejecuta `python generator.py`.
     - Esto creará un directorio `mod_files` con la estructura `/def` actualizada.
 4.  **Empaquetar**:
-    - Usa una herramienta como 7-Zip o WinRAR.
-    - Selecciona el **contenido** de la carpeta `mod_files`.
-    - Añade al archivo, elige el formato **ZIP** y el nivel de compresión **Almacenar** (Sin compresión).
-    - Cambia el nombre de `.zip` a `.scs`.
+    - Ejecuta `python packer.py`.
+    - El script crea `Apex_Drive_Systems_40_Speed.scs` con las entradas de directorio necesarias.
 
 ## ❓ Solución de Problemas
 
-- **¿El mod no aparece?** Verifica que estés en la v1.58. Revisa el archivo `game.log.txt` para buscar errores de "Entry point not found".
-- **¿Física extraña?** Asegúrate de usar un mod de motor compatible con Antigravity. Los motores estándar pueden tardar mucho en cambiar con 40 marchas.
+- **¿El mod no aparece?** Verifica que estés en ETS2 v1.58+ o ATS v1.62+. Revisa el archivo `game.log.txt` para buscar errores de "Entry point not found".
+- **¿Física extraña?** Asegúrate de usar un mod de motor compatible con Apex Drive Systems. Los motores estándar pueden tardar mucho en cambiar con 40 marchas.
 
 Para más ayuda, abre un [Reporte de Error](../../issues).

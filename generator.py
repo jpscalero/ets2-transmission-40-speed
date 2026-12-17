@@ -1,8 +1,9 @@
-import os
 import logging
+import os
+import shutil
 
 # ==========================================
-# APEX DRIVE SYSTEMS - CONFIGURACIÓN V1.58
+# APEX DRIVE SYSTEMS - CONFIGURACIÓN
 # ==========================================
 
 # Configuración de Logging
@@ -11,12 +12,14 @@ logger = logging.getLogger("Apex_Systems_Auditor")
 
 # ID de accesorio (Máximo 12 caracteres para evitar errores de motor)
 ACCESSORY_ID = "apex40"
+MOD_ROOT = "mod_files"
 
-# Lista de camiones nativos ETS2 v1.58
-TRUCKS = [
+# Lista de camiones nativos ETS2 (v1.58)
+ETS2_TRUCKS = [
     {"internal_name": "daf.2021", "display_name": "DAF 2021"},
     {"internal_name": "daf.xd", "display_name": "DAF XD"},
     {"internal_name": "daf.xf", "display_name": "DAF XF"},
+    {"internal_name": "daf.xf_electric", "display_name": "DAF XF Electric"},
     {"internal_name": "daf.xf_euro6", "display_name": "DAF XF Euro 6"},
     {"internal_name": "iveco.hiway", "display_name": "Iveco Hi-Way"},
     {"internal_name": "iveco.stralis", "display_name": "Iveco Stralis"},
@@ -34,11 +37,39 @@ TRUCKS = [
     {"internal_name": "scania.streamline", "display_name": "Scania Streamline"},
     {"internal_name": "scania.r_2016", "display_name": "Scania R 2016"},
     {"internal_name": "scania.s_2016", "display_name": "Scania S 2016"},
+    {"internal_name": "scania.s_2024e", "display_name": "Scania S 2024e"},
     {"internal_name": "volvo.fh16", "display_name": "Volvo FH16 2009"},
-    {"internal_name": "volvo.fh16_2012", "display_name": "Volvo FH16 2012"}
+    {"internal_name": "volvo.fh16_2012", "display_name": "Volvo FH16 2012"},
+    {"internal_name": "volvo.fh_2021", "display_name": "Volvo FH 2021"},
+    {"internal_name": "volvo.fh_2024", "display_name": "Volvo FH 2024"},
 ]
 
-# Plantilla de la transmisión .sii (SCS V1.58 Compliant)
+# Lista de camiones nativos ATS (v1.62)
+ATS_TRUCKS = [
+    {"internal_name": "freightliner.cascadia2019", "display_name": "Freightliner Cascadia 2019"},
+    {"internal_name": "freightliner.cascadia2024", "display_name": "Freightliner Cascadia 2024"},
+    {"internal_name": "intnational.9900i", "display_name": "International 9900i"},
+    {"internal_name": "intnational.lonestar", "display_name": "International LoneStar"},
+    {"internal_name": "intnational.lt", "display_name": "International LT"},
+    {"internal_name": "kenworth.t680", "display_name": "Kenworth T680"},
+    {"internal_name": "kenworth.t680_2022", "display_name": "Kenworth T680 2022"},
+    {"internal_name": "kenworth.w900", "display_name": "Kenworth W900"},
+    {"internal_name": "mack.anthem", "display_name": "Mack Anthem"},
+    {"internal_name": "mack.pinnacle", "display_name": "Mack Pinnacle"},
+    {"internal_name": "peterbilt.389", "display_name": "Peterbilt 389"},
+    {"internal_name": "peterbilt.579", "display_name": "Peterbilt 579"},
+    {"internal_name": "volvo.vnl", "display_name": "Volvo VNL"},
+    {"internal_name": "volvo.vnl2018", "display_name": "Volvo VNL 2018"},
+    {"internal_name": "volvo.vnl2025", "display_name": "Volvo VNL 2025"},
+    {"internal_name": "volvo.vnr_e", "display_name": "Volvo VNR Electric"},
+    {"internal_name": "westernstar.49x", "display_name": "Western Star 49X"},
+    {"internal_name": "westernstar.5700xe", "display_name": "Western Star 5700XE"},
+    {"internal_name": "westernstar.57x", "display_name": "Western Star 57X"},
+]
+
+TRUCKS = ETS2_TRUCKS + ATS_TRUCKS
+
+# Plantilla de la transmisión .sii (SCS Compliant)
 TRANSMISSION_TEMPLATE = """SiiNunit
 {{
 accessory_transmission_data : {id}.{truck}.transmission
@@ -48,63 +79,73 @@ accessory_transmission_data : {id}.{truck}.transmission
 	unlock: 0
 	icon: "transmission_generic"
 
+	differential_ratio: 3.0
+
 	# Gears: 40 Forward, 3 Reverse
 {ratios}
 
-	# Transmission Ratios Logic
-	# Optimized for Apex Drive Systems - Stability Protocol
+@include "sound.sui"
 }}
 }}
 """
 
+
 def generate_ratios():
-    """Genera 40 marchas lineales de 15.00 a 0.50."""
+    """Genera 40 marchas lineales de 15.00 a 0.50 y 3 marchas atrás."""
     ratios = []
     start_ratio = 15.0
     end_ratio = 0.5
     steps = 40
     decrement = (start_ratio - end_ratio) / (steps - 1)
-    
+
     for i in range(steps):
         ratio = start_ratio - (i * decrement)
         ratios.append(f"\tratios_forward[{i}]: {ratio:.2f}")
-    
-    # Reverse ratios (Standard Heavy Duty)
-    ratios.append("\tratios_reverse[0]: 12.00")
-    ratios.append("\tratios_reverse[1]: 9.00")
-    ratios.append("\tratios_reverse[2]: 6.00")
-    
+
+    # Reverse ratios (negative values, standard heavy duty)
+    ratios.append("\tratios_reverse[0]: -12.00")
+    ratios.append("\tratios_reverse[1]: -9.00")
+    ratios.append("\tratios_reverse[2]: -6.00")
+
     return "\n".join(ratios)
 
+
 def run_generator():
-    logger.info("Iniciando Generación de Apex Drive Systems v1.58...")
-    base_dir = "mod_files/def/vehicle/truck"
+    logger.info("Iniciando Generación de Apex Drive Systems...")
+    if os.path.isdir(MOD_ROOT):
+        shutil.rmtree(MOD_ROOT)
+
+    base_dir = os.path.join(MOD_ROOT, "def", "vehicle", "truck")
     ratios_content = generate_ratios()
-    
+
     total_processed = 0
     for truck in TRUCKS:
         internal_name = truck["internal_name"]
         display_name = truck["display_name"]
-        
+
         # Ruta SCS: /def/vehicle/truck/[nombre]/transmission/
         target_dir = os.path.join(base_dir, internal_name, "transmission")
         os.makedirs(target_dir, exist_ok=True)
-        
+
         file_path = os.path.join(target_dir, "apex_40_speed.sii")
-        
+
         try:
             content = TRANSMISSION_TEMPLATE.format(
                 id=ACCESSORY_ID,
                 truck=internal_name,
                 ratios=ratios_content
             )
-            with open(file_path, "w", encoding="utf-8") as f:
+            with open(file_path, "w", encoding="utf-8", newline="\n") as f:
                 f.write(content)
             total_processed += 1
         except Exception as e:
             logger.error(f"Error procesando {display_name}: {e}")
 
-    logger.info(f"Generación completada. {total_processed} archivos creados en {base_dir}")
+    logger.info(
+        f"Generación completada. {total_processed} archivos creados en {base_dir} "
+        f"({len(ETS2_TRUCKS)} ETS2 + {len(ATS_TRUCKS)} ATS)"
+    )
+
 
 if __name__ == "__main__":
     run_generator()

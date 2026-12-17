@@ -40,14 +40,26 @@ Nuestra lógica **Apex 40-Speed** utiliza una progresión de ratios lineal preci
 
 <a name="compatibility-matrix"></a>
 ## 📊 Compatibility Matrix / Matriz de Compatibilidad
-Validated for all native ETS2 v1.58 trucks / Validado para todos los camiones nativos.
+Validated for all native ETS2 v1.58 and ATS v1.62 trucks / Validado para todos los camiones nativos de ETS2 v1.58 y ATS v1.62.
 
+### Euro Truck Simulator 2 (26 trucks / camiones)
 | Brand / Marca | Models Supported / Modelos Soportados |
 | :--- | :--- |
-| **Scania** | R 2009, Streamline, R 2016, S 2016 |
-| **Volvo** | FH16 2009, FH16 2012 |
+| **Scania** | R 2009, Streamline, R 2016, S 2016, S 2024e |
+| **Volvo** | FH16 2009, FH16 2012, FH 2021, FH 2024 |
 | **MAN** | TGX, TGX Euro 6, TGX 2020 |
-| **DAF** | XF, XF 105, 2021, XD |
+| **DAF** | XF, XF 105, XF Electric, 2021, XD |
 | **Renault** | T, Magnum, Premium, E-Tech T |
 | **Mercedes** | Actros, New Actros 2014 |
 | **Iveco** | Stralis, Hi-Way, S-Way |
+
+### American Truck Simulator (19 trucks / camiones)
+| Brand / Marca | Models Supported / Modelos Soportados |
+| :--- | :--- |
+| **Freightliner** | Cascadia 2019, Cascadia 2024 |
+| **International** | 9900i, LoneStar, LT |
+| **Kenworth** | T680, T680 2022, W900 |
+| **Mack** | Anthem, Pinnacle |
+| **Peterbilt** | 389, 579 |
+| **Volvo** | VNL, VNL 2018, VNL 2025, VNR Electric |
+| **Western Star** | 49X, 5700XE, 57X |

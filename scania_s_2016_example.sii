@@ -1,8 +1,8 @@
 SiiNunit
 {
-accessory_transmission_data : ag40.scania.s_2016.transmission
+accessory_transmission_data : apex40.scania.s_2016.transmission
 {
-	name: "Antigravity 40-Speed Scania S 2016"
+	name: "Apex 40-Speed Scania S 2016"
 	price: 2
 	unlock: 0
 	icon: "transmission_generic"
@@ -50,10 +50,10 @@ accessory_transmission_data : ag40.scania.s_2016.transmission
 	ratios_forward[38]: 0.87
 	ratios_forward[39]: 0.50
 
-	ratios_reverse[0]: -15.0
-	ratios_reverse[1]: -10.0
-	ratios_reverse[2]: -5.0
+	ratios_reverse[0]: -12.00
+	ratios_reverse[1]: -9.00
+	ratios_reverse[2]: -6.00
 
-	retarder: 3
+@include "sound.sui"
 }
 }

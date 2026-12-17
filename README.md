@@ -5,28 +5,28 @@
 [![Version](https://img.shields.io/badge/Version-1.5.8-blue.svg?style=for-the-badge)](CHANGELOG.md)
 [![Gears](https://img.shields.io/badge/Gears-40_Speed-red.svg?style=for-the-badge)](https://github.com/jpscalero/ets2-transmission-40-speed/wiki)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Compatibility](https://img.shields.io/badge/ETS2-v1.58.x_Ready-orange.svg?style=for-the-badge)](https://www.eurotrucksimulator2.com/)
+[![Compatibility](https://img.shields.io/badge/ETS2_1.58+_%2F_ATS_1.62+-Ready-orange.svg?style=for-the-badge)](https://www.eurotrucksimulator2.com/)
 
 ---
 
 ## 🇺🇸 Executive Summary
-**Apex Drive Systems** is a premium engineering suite designed for Euro Truck Simulator 2 (v1.58). Our mission is to provide the ultimate synchronization between extreme engine power (100 HP to 30,000 HP) and the simulator's physics engine. The core of this suite is the **Apex 40-Speed Transmission**, a high-precision component that eliminates torque instability and power gaps.
+**Apex Drive Systems** is a premium engineering suite designed for Euro Truck Simulator 2 (v1.58+) and American Truck Simulator (v1.62+). Our mission is to provide the ultimate synchronization between extreme engine power (100 HP to 30,000 HP) and the simulator's physics engine. The core of this suite is the **Apex 40-Speed Transmission**, a high-precision component that eliminates torque instability and power gaps.
 
 ### Key Features
-*   **Universal Compatibility**: Validated support for all 22 native SCS trucks.
+*   **Universal Compatibility**: Validated support for all 45 native SCS trucks (26 ETS2 + 19 ATS).
 *   **Logarithmic Gear Ratios**: 40 forward gears precision-tuned for linear power delivery.
-*   **Fixed Economic Standard**: All components are priced at **€2** to ensure accessibility for elite profile development.
+*   **Fixed Economic Standard**: All components are priced at **€2** and unlocked at level 0.
 *   **Stability Protocol**: Integrated logic to prevent physics crashes under extreme torque loads.
 
 ---
 
 ## 🇪🇸 Resumen Ejecutivo
-**Apex Drive Systems** es una suite de ingeniería premium diseñada para Euro Truck Simulator 2 (v1.58). Nuestra misión es proporcionar la sincronización definitiva entre la potencia extrema del motor (100 CV a 30,000 CV) y el motor de física del simulador. El núcleo de esta suite es la **Transmisión Apex de 40 Velocidades**, un componente de alta precisión que elimina la inestabilidad del par y los huecos de potencia.
+**Apex Drive Systems** es una suite de ingeniería premium diseñada para Euro Truck Simulator 2 (v1.58+) y American Truck Simulator (v1.62+). Nuestra misión es proporcionar la sincronización definitiva entre la potencia extrema del motor (100 CV a 30,000 CV) y el motor de física del simulador. El núcleo de esta suite es la **Transmisión Apex de 40 Velocidades**, un componente de alta precisión que elimina la inestabilidad del par y los huecos de potencia.
 
 ### Características Clave
-*   **Compatibilidad Universal**: Soporte validado para los 22 camiones nativos de SCS.
+*   **Compatibilidad Universal**: Soporte validado para los 45 camiones nativos de SCS (26 ETS2 + 19 ATS).
 *   **Ratios de Marcha Logarítmicos**: 40 marchas ajustadas con precisión para una entrega de potencia lineal.
-*   **Estándar Económico Fijo**: Todos los componentes tienen un precio de **2€** para garantizar la accesibilidad en perfiles de élite.
+*   **Estándar Económico Fijo**: Todos los componentes tienen un precio de **2€** y se desbloquean en el nivel 0.
 *   **Protocolo de Estabilidad**: Lógica integrada para prevenir fallos físicos bajo cargas de par motor extremas.
 
 ---
@@ -45,7 +45,7 @@
 ## 🛠️ Deployment Guide / Guía de Despliegue
 
 1.  **Download / Descarga**: Get the `.scs` file from [Releases](../../releases). / Obtén el archivo `.scs` desde Lanzamientos.
-2.  **Install / Instalación**: Place it in `Documents/Euro Truck Simulator 2/mod`. / Colócalo en la carpeta de mods.
+2.  **Install / Instalación**: Place it in `Documents/Euro Truck Simulator 2/mod` (ETS2) or `Documents/American Truck Simulator/mod` (ATS). / Colócalo en la carpeta de mods del juego.
 3.  **Activate / Activación**: Set Priority to **High** in the Mod Manager. / Dale **Prioridad Alta** en el Gestor de Mods.
 
 ---
