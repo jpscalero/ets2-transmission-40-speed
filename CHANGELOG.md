@@ -20,7 +20,7 @@
 - **Camiones ETS2 completos**: Añadidos DAF XF Electric, Scania S 2024e, Volvo FH 2021 y Volvo FH 2024 (26 camiones en total).
 
 ### Cambiado
-- **Naming Strategy**: Eliminación de referencias a "Antigravity". Nueva nomenclatura "Apex" en archivos `.sii`.
+- **Naming Strategy**: Eliminación de referencias al nombre anterior. Nueva nomenclatura "Apex" en archivos `.sii`.
 - **Estructura del Repositorio**: Espejo bilingüe en README y Wiki.
 - **Packer**: Actualizado para generar el archivo `Apex_Drive_Systems_40_Speed.scs`.
 
